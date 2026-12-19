@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}</style>
+<title>Psilog для отелей</title>
+<meta name="claude:search" content="Сайт проекта Psilog: ИИ-ассистент психологической поддержки для персонала отелей 4–5 звёзд. На странице можно пройти пример диалога после смены, попробовать дыхание 4-7-8, посмотреть HR-дашборд и посчитать, сколько тариф стоит по сравнению с потерями от текучки. Спокойный бирюзовый дизайн, светлая и тёмная темы. Похоже на лендинг B2B HR-tech сервиса.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+/* Layout: левая колонка со смыслом и правая с живым примером; ниже секции разной ширины, плотные блоки данных чередуются со спокойным текстом. */
+:root {
+  --bg: #F2F6F5;
+  --surface: #FFFFFF;
+  --ink: #11252A;
+  --muted: #526A6E;
+  --line: #D3DFDE;
+  --accent: #0E7C76;
+  --accent-ink: #FFFFFF;
+  --soft: #DCEEEB;
+  --ok: #2B7A4B;
+  --warn: #A96A12;
+  --risk: #B93E2C;
+  --font-display: "Geologica", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D191C; --surface: #142529; --ink: #E6F0EF; --muted: #93ABAE; --line: #254046;
+    --accent: #4FC3BA; --accent-ink: #07201E; --soft: #173A3B; --ok: #6CC38A; --warn: #E3A24A; --risk: #EE7A66;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D191C; --surface: #142529; --ink: #E6F0EF; --muted: #93ABAE; --line: #254046;
+  --accent: #4FC3BA; --accent-ink: #07201E; --soft: #173A3B; --ok: #6CC38A; --warn: #E3A24A; --risk: #EE7A66;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: clamp(48px, 8vw, 96px); }
+.eyebrow { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 600; }
+.lead { color: var(--muted); max-width: 62ch; font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.brand i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; }
+nav { display: flex; gap: 20px; margin-left: auto; overflow-x: auto; }
+nav a { color: var(--muted); text-decoration: none; font-size: .95rem; white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+.theme-btn { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
+@media (max-width: 720px) { nav { display: none; } .theme-btn { margin-left: auto; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; border-radius: 10px; padding: 12px 20px; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* hero */
+.hero { padding-block: clamp(40px, 7vw, 80px) clamp(40px, 6vw, 72px); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hero-grid > * { min-width: 0; }
+.hero h1 { margin-block: 14px 18px; }
+.hero .row { margin-top: 26px; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+
+.chat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; box-shadow: 0 18px 40px -28px rgba(8, 40, 44, .45); }
+.chat-head { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
+.chat-head b { color: var(--ink); font-weight: 600; }
+.tag { font-size: .72rem; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; color: var(--muted); }
+.bubble { max-width: 92%; padding: 10px 14px; border-radius: 14px; font-size: .96rem; }
+.bubble.bot { background: var(--soft); border-bottom-left-radius: 4px; }
+.bubble.me { background: var(--accent); color: var(--accent-ink); margin-left: auto; border-bottom-right-radius: 4px; }
+.scale { display: flex; gap: 8px; flex-wrap: wrap; }
+.scale button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.scale button:hover, .scale button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chat small { color: var(--muted); font-size: .78rem; }
+
+/* facts */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact { padding: 22px 20px 22px 0; }
+.fact + .fact { padding-left: 20px; border-left: 1px solid var(--line); }
+@media (max-width: 700px) { .fact + .fact { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; } }
+.fact b { display: block; font-family: var(--font-display); font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); font-size: .95rem; }
+
+/* problem */
+.split { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 64px); }
+.split > * { min-width: 0; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+.problem-list { display: grid; gap: 18px; padding: 0; margin: 0; list-style: none; }
+.problem-list li { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.problem-list li:last-child { border-bottom: 0; }
+.problem-list b { display: block; margin-bottom: 2px; }
+
+/* modules */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 28px 20px; }
+.tabs button { font: inherit; font-weight: 500; padding: 10px 16px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 48px); }
+.panel > * { min-width: 0; }
+@media (max-width: 800px) { .panel { grid-template-columns: 1fr; } }
+.panel ul { margin: 14px 0 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--muted); }
+.panel h3 { margin-bottom: 8px; }
+
+.dash { display: grid; gap: 12px; align-content: start; }
+.dash-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; align-items: center; font-size: .92rem; }
+.bar { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 6px; }
+.pill { font-size: .75rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; border: 1px solid currentColor; min-width: 84px; text-align: center; }
+.s-ok { color: var(--ok); } .s-warn { color: var(--warn); } .s-risk { color: var(--risk); }
+.bar .s-ok-bg { background: var(--ok); } .bar .s-warn-bg { background: var(--warn); } .bar .s-risk-bg { background: var(--risk); }
+
+.steps { display: grid; gap: 10px; align-content: start; }
+.step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.step i { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: .85rem; }
+
+/* breathing */
+.breath { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.breath > * { min-width: 0; }
+@media (max-width: 800px) { .breath { grid-template-columns: 1fr; } }
+.stage { display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; min-height: 340px; gap: 14px; }
+.orb-box { width: 220px; height: 220px; display: grid; place-items: center; }
+.orb { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--accent), var(--soft) 120%); transform: scale(.55); transition: transform 1s ease-in-out; }
+.phase { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; min-height: 1.6em; text-align: center; }
+.phase small { display: block; font-family: var(--font-body); font-size: .9rem; color: var(--muted); font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .orb { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* calculator */
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 48px); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 32px); margin-top: 28px; }
+.calc > * { min-width: 0; }
+@media (max-width: 800px) { .calc { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; margin-bottom: 18px; }
+.field label { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; font-size: .95rem; }
+.field label output { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.results { display: grid; gap: 14px; align-content: start; }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .res-grid { grid-template-columns: 1fr; } }
+.res { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.res span { display: block; color: var(--muted); font-size: .85rem; }
+.res b { font-family: var(--font-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.meter { height: 14px; background: var(--soft); border-radius: 7px; position: relative; overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 7px; }
+.verdict { font-size: .98rem; }
+.summary { font-size: .88rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
+
+/* tariffs */
+.tariffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; }
+.tariff { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+.tariff.main { border-color: var(--accent); }
+.price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price small { font-size: 1rem; color: var(--muted); font-weight: 400; font-family: var(--font-body); }
+
+/* trust */
+.trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 40px; margin-top: 28px; }
+.trust div { border-top: 2px solid var(--accent); padding-top: 14px; }
+.trust h3 { margin-bottom: 6px; }
+.trust p { color: var(--muted); font-size: .96rem; }
+
+/* team */
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 28px; }
+.person { display: grid; gap: 2px; }
+.person .ava { width: 52px; height: 52px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; margin-bottom: 8px; }
+.person span { color: var(--muted); font-size: .92rem; }
+.awards { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 32px; padding: 0; list-style: none; }
+.awards li { padding: 12px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+.cta { background: var(--ink); color: var(--bg); border-radius: 22px; padding: clamp(24px, 5vw, 56px); display: grid; gap: 14px; }
+.cta p { color: color-mix(in srgb, var(--bg) 78%, transparent); max-width: 56ch; }
+.cta .btn.primary { background: var(--bg); color: var(--ink); }
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Psilog</a>
+    <nav aria-label="Разделы">
+      <a href="#how">Как работает</a>
+      <a href="#breath">Дыхание</a>
+      <a href="#calc">Расчёт</a>
+      <a href="#price">Тарифы</a>
+      <a href="#team">Команда</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button">Тема</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">B2B Hotel Edition · Владимирская область</span>
+        <h1>Цифровой буфер эмоциональной разгрузки вашего отеля</h1>
+        <p class="lead">ИИ-ассистент для горничных, администраторов, официантов и хаусменов. Работает после смены, анонимно и круглосуточно. Берёт на себя рутинный стресс и передаёт живому супервизору тех, кому нужна помощь человека.</p>
+        <div class="row">
+          <a class="btn primary" href="#calc">Посчитать выгоду для отеля</a>
+          <a class="btn ghost" href="#breath">Попробовать упражнение</a>
+        </div>
+      </div>
+      <div class="chat" aria-label="Пример диалога">
+        <div class="chat-head"><span><b>Psilog</b> · после смены</span><span class="tag">пример диалога</span></div>
+        <div class="bubble bot">Смена закончилась. Как вы себя чувствуете прямо сейчас? Выберите от 1 до 5, где 1 очень тяжело.</div>
+        <div class="scale" role="group" aria-label="Оценка самочувствия">
+          <button type="button" data-score="1" aria-pressed="false">1</button>
+          <button type="button" data-score="2" aria-pressed="false">2</button>
+          <button type="button" data-score="3" aria-pressed="false">3</button>
+          <button type="button" data-score="4" aria-pressed="false">4</button>
+          <button type="button" data-score="5" aria-pressed="false">5</button>
+        </div>
+        <div id="chatOut" aria-live="polite" style="display:grid;gap:12px"></div>
+        <small>Бот не ставит диагнозы. Ответы в примере написаны вручную.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>42–58%</b><span>линейного персонала уходит за год</span></div>
+      <div class="fact"><b>35–55 тыс. ₽</b><span>стоит замена одного сотрудника</span></div>
+      <div class="fact"><b>1,1–1,7 млн ₽</b><span>теряет в год отель на 60 сотрудников</span></div>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Проблема</span>
+        <h2 style="margin-top:10px">Люди уходят после пика сезона</h2>
+      </div>
+      <ul class="problem-list">
+        <li><b>Горничная или администратор работает 6–9 месяцев.</b><span class="muted">Туристов во Владимирской области больше 1,8 млн в год, после М-12 поток вырос на 22%. В мае, в июле–августе и на Новый год загрузка 85–95%, а после пика начинается волна увольнений.</span></li>
+        <li><b>Новичок первые 1,5–2 месяца работает на 40–60% продуктивности.</b><span class="muted">Гости это замечают. ADR падает на 5–8%.</span></li>
+        <li><b>О стрессе молчат.</b><span class="muted">Сотрудники 18–35 лет боятся, что их посчитают «психом» или уволят. Обычный психолог стоит от 150 тыс. ₽ в месяц на отель, видеотерапия около 4 000 ₽ за сессию.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">Как работает</span>
+      <h2 style="margin-top:10px">Три модуля в одном боте</h2>
+      <div class="tabs" role="tablist" aria-label="Модули">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button">Эмоциональный тренажёр</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" type="button">Анонимный триаж</button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" type="button">HR-дашборд</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" style="background:var(--bg)">
+        <div>
+          <h3>Сессия после смены</h3>
+          <p class="muted">Короткий разговор, который помогает выдохнуть и не забирать напряжение домой.</p>
+          <ul>
+            <li>Дыхательная практика 4-7-8</li>
+            <li>Упражнения на снятие мышечного зажима</li>
+            <li>Кнопка «Быстрый SOS-антистресс» в один клик</li>
+            <li>Геймификация, чтобы возвращаться к боту</li>
+          </ul>
+        </div>
+        <div class="steps">
+          <div class="step"><i>1</i><span>Сотрудник открывает бота в Telegram после смены.</span></div>
+          <div class="step"><i>2</i><span>Оценивает самочувствие и получает упражнение.</span></div>
+          <div class="step"><i>3</i><span>Бот берёт на себя около 80% рутинного стресса.</span></div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden style="background:var(--bg)">
+        <div>
+          <h3>Мониторинг по шкале Маслач</h3>
+          <p class="muted">Бот отслеживает динамику эмоционального выгорания без имён и без диагнозов.</p>
+          <ul>
+            <li>Жёсткие ограничения в промптах: никаких диагнозов</li>
+            <li>При опасных ключевых словах диалог уходит живому супервизору</li>
+            <li>При критической фазе бот предлагает записаться к психологу</li>
+          </ul>
+        </div>
+        <div class="steps">
+          <div class="step"><i>1</i><span>Бот ведёт мягкий опрос в обычной переписке.</span></div>
+          <div class="step"><i>2</i><span>Считает индекс напряжения и следит за динамикой.</span></div>
+          <div class="step"><i>3</i><span>Если фаза критическая, подключает супервизора-психолога.</span></div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden style="background:var(--bg)">
+        <div>
+          <h3>Климат по отделам для управляющего</h3>
+          <p class="muted">HR видит только агрегаты по отделам и ежемесячный отчёт. Имён в дашборде нет.</p>
+          <ul>
+            <li>Индекс выгорания по отделам</li>
+            <li>Ежемесячный отчёт для управляющего</li>
+            <li>Ранний сигнал перед волной увольнений</li>
+          </ul>
+        </div>
+        <div class="dash" aria-label="Пример дашборда">
+          <div class="tag" style="justify-self:start">пример, данные условные</div>
+          <div class="dash-row"><span>СПиР</span><div class="bar"><i class="s-ok-bg" style="width:38%"></i></div><span class="pill s-ok">норма</span></div>
+          <div class="dash-row"><span>Горничные</span><div class="bar"><i class="s-warn-bg" style="width:62%"></i></div><span class="pill s-warn">внимание</span></div>
+          <div class="dash-row"><span>Ресторан</span><div class="bar"><i class="s-warn-bg" style="width:51%"></i></div><span class="pill s-warn">внимание</span></div>
+          <div class="dash-row"><span>Хаусмены</span><div class="bar"><i class="s-risk-bg" style="width:71%"></i></div><span class="pill s-risk">риск</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="breath">
+    <div class="wrap breath">
+      <div>
+        <span class="eyebrow">Попробуйте сами</span>
+        <h2 style="margin:10px 0 14px">Дыхание 4-7-8 за две минуты</h2>
+        <p class="lead">Вдох на 4 секунды, задержка на 7, выдох на 8. Именно такое упражнение бот предлагает после тяжёлой смены. Нажмите «Начать» и повторите цикл три-четыре раза.</p>
+        <div class="row" style="margin-top:22px">
+          <button class="btn primary" id="breathBtn" type="button">Начать</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="orb-box"><div class="orb" id="orb"></div></div>
+        <div class="phase" id="phase" aria-live="polite">Готовы?<small>Сядьте удобнее и расслабьте плечи</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">Расчёт для отеля</span>
+      <h2 style="margin:10px 0 12px">Что дороже: тариф или текучка?</h2>
+      <p class="lead">Подставьте данные вашего отеля. Расчёт считает только прямые расходы на замену сотрудников. Потери от низкой продуктивности новичков и падения ADR сюда не входят.</p>
+      <div class="calc">
+        <div>
+          <div class="field"><label for="staff">Линейный персонал <output id="staffO"></output></label><input id="staff" type="range" min="10" max="100" step="5" value="50"></div>
+          <div class="field"><label for="turn">Текучка за год <output id="turnO"></output></label><input id="turn" type="range" min="30" max="60" step="1" value="50"></div>
+          <div class="field"><label for="cost">Замена одного сотрудника <output id="costO"></output></label><input id="cost" type="range" min="35" max="55" step="1" value="45"></div>
+          <div class="field"><label for="red">Снижение текучки с Psilog <output id="redO"></output></label><input id="red" type="range" min="10" max="40" step="1" value="30"></div>
+        </div>
+        <div class="results">
+          <div class="res-grid">
+            <div class="res"><span>Потери от текучки за год</span><b id="rLoss"></b></div>
+            <div class="res"><span id="rTarName">Тариф за год</span><b id="rTar"></b></div>
+            <div class="res"><span>Экономия на замене</span><b id="rSave"></b></div>
+            <div class="res"><span>Итого за год</span><b id="rNet"></b></div>
+          </div>
+          <div>
+            <div class="meter" aria-hidden="true"><i id="meterFill" style="width:0"></i></div>
+          </div>
+          <p class="verdict" id="verdict"></p>
+          <p class="summary" id="summary"></p>
+          <div class="row"><button class="btn ghost" id="copyBtn" type="button">Скопировать расчёт</button><span class="muted" id="copyMsg" role="status" style="align-self:center;font-size:.9rem"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <span class="eyebrow">Тарифы</span>
+      <h2 style="margin-top:10px">Фиксированная цена в месяц</h2>
+      <div class="tariffs">
+        <div class="tariff">
+          <h3>Standard Hotel</h3>
+          <div class="price">35 000 ₽ <small>/ мес</small></div>
+          <p class="muted">Для отелей до 50 сотрудников.</p>
+        </div>
+        <div class="tariff main">
+          <h3>Premium Hotel</h3>
+          <div class="price">60 000 ₽ <small>/ мес</small></div>
+          <p class="muted">Для отелей до 100 сотрудников.</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:18px;max-width:64ch">Средний чек 45 000 ₽ в месяц, 540 000 ₽ в год. Это окупается, если за год удержать 10–12 сотрудников.</p>
+    </div>
+  </section>
+
+  <section id="trust" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">Доверие</span>
+      <h2 style="margin-top:10px">Сотрудники должны быть уверены, что за ними не следят</h2>
+      <div class="trust">
+        <div><h3>Анонимность</h3><p>Руководство видит только агрегированные данные по отделам. Личных переписок и имён в отчётах нет.</p></div>
+        <div><h3>152-ФЗ</h3><p>Данные хранятся на серверах в России и анонимизируются. Работаем на Yandex GPT и Yandex Cloud.</p></div>
+        <div><h3>Без диагнозов</h3><p>Бот не лечит и не ставит диагнозы. В сложных случаях передаёт разговор живому супервизору.</p></div>
+        <div><h3>Нормы отрасли</h3><p>Проект опирается на ГОСТ Р 51185-2014, СанПиН 2.3/2.4.3590-20 и статью 212 ТК РФ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <span class="eyebrow">Команда</span>
+      <h2 style="margin-top:10px">Кто делает Psilog</h2>
+      <div class="team">
+        <div class="person"><div class="ava">ДИ</div><b>Дамир Ислямов</b><span>Руководитель проекта, UI/UX, интеграция в отели</span></div>
+        <div class="person"><div class="ava">СА</div><b>Самир Ахмедов</b><span>IT и финансы: бот на Yandex GPT API, шифрование, финмодель</span></div>
+        <div class="person"><div class="ava">РБ</div><b>Рахшона Бабаева</b><span>Маркетинг, нейросети, переговоры с отелями</span></div>
+        <div class="person"><div class="ava">АА</div><b>Антон Артемьев</b><span>Маркетинг и B2B-продажи</span></div>
+      </div>
+      <ul class="awards">
+        <li>Победа в региональном этапе «Я в деле», финал в Москве</li>
+        <li>Почётная грамота Центра «Мой бизнес» Владимирской области</li>
+        <li>11 глубинных интервью и 158 опрошенных</li>
+        <li>Рабочая бета Telegram-бота на Yandex GPT</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Запустим пилот в вашем отеле</h2>
+        <p>Расскажем, как подключить бота за вечер, и покажем бету. Начните с расчёта выше: он покажет, сколько человек нужно удержать, чтобы тариф окупился.</p>
+        <div class="row"><a class="btn primary" href="https://project13364217.tilda.ws" target="_blank" rel="noopener">Сайт проекта</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Psilog · B2B Hotel Edition · Владимир, Суздаль, Покров</span>
+    <span>Партнёры: Центр «Мой бизнес», «Я в деле», ВлГУ / EDUTourLab, Yandex Cloud</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* theme */
+  var root = document.documentElement;
+  $("themeBtn").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  /* chat demo */
+  var replies = {
+    1: ["Тяжёлая смена. Спасибо, что написали. Давайте сначала снимем напряжение: дыхание 4-7-8 займёт две минуты.", "Если захочется поговорить с живым человеком, я анонимно передам запрос супервизору."],
+    2: ["Похоже, день был непростой. Предлагаю короткое упражнение, чтобы расслабить плечи и шею.", "Если станет тяжелее, я подключу супервизора."],
+    3: ["Обычная рабочая усталость. Минута дыхания поможет переключиться.", "Завтра я спрошу, как вы отдохнули."],
+    4: ["Хорошо. Давайте закрепим это состояние минутой спокойного дыхания.", "Завтра спрошу снова."],
+    5: ["Отлично. Запомните, что сегодня сработало, и повторите завтра.", "Заходите ещё."]
+  };
+  var out = $("chatOut");
+  var scoreBtns = document.querySelectorAll(".scale button");
+  function addBubble(cls, text) {
+    var d = document.createElement("div");
+    d.className = "bubble " + cls; d.textContent = text; out.appendChild(d);
+  }
+  scoreBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-score");
+      scoreBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      out.textContent = "";
+      addBubble("me", s);
+      replies[s].forEach(function (t) { addBubble("bot", t); });
+    });
+  });
+
+  /* tabs */
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function selectTab(t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on ? "true" : "false");
+      $(x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(n); n.focus();
+      }
+    });
+  });
+
+  /* breathing 4-7-8 */
+  var orb = $("orb"), phase = $("phase"), btn = $("breathBtn");
+  var running = false, timer = null, cycles = 0;
+  var steps = [
+    { name: "Вдох", sec: 4, scale: 1, hint: "Медленно через нос" },
+    { name: "Задержка", sec: 7, scale: 1, hint: "Не напрягайтесь" },
+    { name: "Выдох", sec: 8, scale: .55, hint: "Плавно через рот" }
+  ];
+  function show(name, left, hint) {
+    phase.innerHTML = "";
+    phase.appendChild(document.createTextNode(name + " " + left));
+    var s = document.createElement("small"); s.textContent = hint; phase.appendChild(s);
+  }
+  function runStep(i) {
+    if (!running) return;
+    var st = steps[i], left = st.sec;
+    orb.style.transitionDuration = (st.name === "Задержка" ? 0 : st.sec) + "s";
+    orb.style.transform = "scale(" + st.scale + ")";
+    show(st.name, left, st.hint);
+    timer = setInterval(function () {
+      left--;
+      if (left > 0) { show(st.name, left, st.hint); return; }
+      clearInterval(timer);
+      if (i === 2) { cycles++; if (cycles >= 4) { stop(true); return; } }
+      runStep((i + 1) % 3);
+    }, 1000);
+  }
+  function stop(done) {
+    running = false; clearInterval(timer);
+    orb.style.transitionDuration = "1s"; orb.style.transform = "scale(.55)";
+    btn.textContent = "Начать";
+    phase.innerHTML = "";
+    phase.appendChild(document.createTextNode(done ? "Готово" : "Остановлено"));
+    var s = document.createElement("small");
+    s.textContent = done ? "Четыре цикла пройдены. Как самочувствие?" : "Можно начать заново в любой момент";
+    phase.appendChild(s);
+  }
+  btn.addEventListener("click", function () {
+    if (running) { stop(false); return; }
+    running = true; cycles = 0; btn.textContent = "Остановить";
+    orb.style.transitionDuration = "0s"; orb.style.transform = "scale(.55)";
+    void orb.offsetWidth;
+    runStep(0);
+  });
+
+  /* calculator (суммы в тыс. ₽) */
+  var f = {
+    staff: $("staff"), turn: $("turn"), cost: $("cost"), red: $("red")
+  };
+  function money(k) {
+    var sign = k < 0 ? "−" : "";
+    var a = Math.abs(k);
+    if (a >= 1000) return sign + (a / 1000).toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + " млн ₽";
+    return sign + Math.round(a).toLocaleString("ru-RU") + " тыс ₽";
+  }
+  var lastSummary = "";
+  function calc() {
+    var staff = +f.staff.value, turn = +f.turn.value, cost = +f.cost.value, red = +f.red.value;
+    $("staffO").textContent = staff + " чел.";
+    $("turnO").textContent = turn + "%";
+    $("costO").textContent = cost + " тыс ₽";
+    $("redO").textContent = red + "%";
+    var leavers = staff * turn / 100;
+    var loss = leavers * cost;
+    var monthly = staff <= 50 ? 35 : 60;
+    var tName = staff <= 50 ? "Standard Hotel" : "Premium Hotel";
+    var yearly = monthly * 12;
+    var kept = leavers * red / 100;
+    var save = kept * cost;
+    var net = save - yearly;
+    var needed = Math.ceil(yearly / cost);
+    $("rLoss").textContent = money(loss);
+    $("rTarName").textContent = tName + " за год";
+    $("rTar").textContent = money(yearly);
+    $("rSave").textContent = money(save);
+    var n = $("rNet"); n.textContent = (net > 0 ? "+" : "") + money(net);
+    n.className = "num " + (net >= 0 ? "s-ok" : "s-warn");
+    $("meterFill").style.width = Math.min(100, kept / needed * 100) + "%";
+    var keptTxt = (Math.round(kept * 10) / 10).toLocaleString("ru-RU");
+    $("verdict").textContent = "Чтобы тариф окупился, нужно удержать " + needed + " сотр. в год. По вашим данным уйдёт " +
+      (Math.round(leavers * 10) / 10).toLocaleString("ru-RU") + " человек, Psilog удержит около " + keptTxt + ".";
+    lastSummary = "Отель на " + staff + " сотрудников, текучка " + turn + "%, замена одного " + cost + " тыс ₽. " +
+      "Потери от текучки " + money(loss) + " в год. Тариф " + tName + " " + money(yearly) + " в год. " +
+      "При снижении текучки на " + red + "% удерживается около " + keptTxt + " сотр., экономия " + money(save) +
+      ", итог за год " + (net > 0 ? "+" : "") + money(net) + ". Нужно удержать " + needed + " сотр. для окупаемости.";
+    $("summary").textContent = lastSummary;
+  }
+  Object.keys(f).forEach(function (k) { f[k].addEventListener("input", calc); });
+  calc();
+
+  $("copyBtn").addEventListener("click", function () {
+    var msg = $("copyMsg");
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents($("summary"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Текст выделен, скопируйте вручную";
+    }
+    try {
+      navigator.clipboard.writeText(lastSummary).then(function () { msg.textContent = "Скопировано"; }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
