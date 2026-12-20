@@ -635,14 +635,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
     if (txt !== undefined) e.textContent = txt;
     return e;
   }
-  function btn(txt, cls, fn) {
+  function mkBtn(txt, cls, fn) {
     var b = el("button", "btn " + cls, txt); b.type = "button"; b.addEventListener("click", fn); return b;
   }
   function mbiStart() {
     app.textContent = "";
     var p = el("p", "muted", "Отвечайте, как чувствуете себя на работе в последние месяцы. Правильных ответов нет. Первое, что пришло в голову, обычно точнее.");
     var row = el("div", "row");
-    row.appendChild(btn("Начать тест", "primary", function () { answers = []; pos = 0; mbiQuestion(); }));
+    row.appendChild(mkBtn("Начать тест", "primary", function () { answers = []; pos = 0; mbiQuestion(); }));
     app.appendChild(p); app.appendChild(row);
   }
   function mbiQuestion() {
@@ -664,7 +664,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
       opts.appendChild(b);
     });
     var nav = el("div", "mbi-nav");
-    var back = btn("Назад", "ghost", function () { if (pos > 0) { pos--; mbiQuestion(); } else { mbiStart(); } });
+    var back = mkBtn("Назад", "ghost", function () { if (pos > 0) { pos--; mbiQuestion(); } else { mbiStart(); } });
     nav.appendChild(back);
     app.appendChild(top); app.appendChild(meter); app.appendChild(q); app.appendChild(opts); app.appendChild(nav);
     opts.querySelector("button").focus({ preventScroll: true });
@@ -707,7 +707,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
     var row = el("div", "row");
     var a = el("a", "btn ghost", "Дыхание 4-7-8"); a.href = "#breath";
     row.appendChild(a);
-    row.appendChild(btn("Пройти заново", "ghost", function () { answers = []; pos = 0; mbiStart(); }));
+    row.appendChild(mkBtn("Пройти заново", "ghost", function () { answers = []; pos = 0; mbiStart(); }));
     sum.appendChild(row);
     res.appendChild(sum);
     app.appendChild(res);
