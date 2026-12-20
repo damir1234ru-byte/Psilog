@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0}</style>
 <title>Psilog для отелей</title>
-<meta name="claude:search" content="Сайт проекта Psilog: ИИ-ассистент психологической поддержки для персонала отелей 4–5 звёзд. На странице можно пройти пример диалога после смены, попробовать дыхание 4-7-8, посмотреть HR-дашборд и посчитать, сколько тариф стоит по сравнению с потерями от текучки. Спокойный бирюзовый дизайн, светлая и тёмная темы. Похоже на лендинг B2B HR-tech сервиса.">
+<meta name="claude:search" content="Сайт проекта Psilog: ИИ-ассистент психологической поддержки для персонала отелей 4–5 звёзд. На странице можно пройти пример диалога после смены, попробовать дыхание 4-7-8, пройти тест на выгорание из 22 вопросов с результатом по трём шкалам, посмотреть HR-дашборд и посчитать, сколько тариф стоит по сравнению с потерями от текучки. Спокойный бирюзовый дизайн, светлая и тёмная темы. Похоже на лендинг B2B HR-tech сервиса.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,6 +204,29 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
 .cta { background: var(--ink); color: var(--bg); border-radius: 22px; padding: clamp(24px, 5vw, 56px); display: grid; gap: 14px; }
 .cta p { color: color-mix(in srgb, var(--bg) 78%, transparent); max-width: 56ch; }
 .cta .btn.primary { background: var(--bg); color: var(--ink); }
+
+/* MBI test */
+.mbi { margin-top: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 32px); display: grid; gap: 20px; }
+.mbi-note { margin-top: 16px; font-size: .86rem; max-width: 76ch; }
+.mbi-top { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mbi-q { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.3; text-wrap: balance; min-height: 3.9em; }
+.mbi-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.mbi-opts button { font: inherit; text-align: left; padding: 10px 12px; min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; gap: 2px; }
+.mbi-opts button b { font-family: var(--font-display); color: var(--accent); font-size: 1.1rem; }
+.mbi-opts button span { font-size: .85rem; color: var(--muted); }
+.mbi-opts button:hover, .mbi-opts button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.mbi-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mbi-res { display: grid; gap: 22px; }
+.mbi-scale { display: grid; gap: 8px; }
+.mbi-scale-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mbi-scale-head b { font-family: var(--font-display); }
+.mbi-scale-head .num { color: var(--muted); font-size: .9rem; }
+.track { display: flex; height: 14px; border-radius: 7px; overflow: hidden; position: relative; }
+.track i { display: block; height: 100%; opacity: .35; }
+.track i.ok { background: var(--ok); } .track i.warn { background: var(--warn); } .track i.risk { background: var(--risk); }
+.mark { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; background: var(--ink); border-radius: 2px; }
+.mbi-scale p { color: var(--muted); font-size: .95rem; }
+.mbi-sum { border-left: 3px solid var(--accent); padding-left: 14px; display: grid; gap: 8px; }
 </style>
 
 </head>
@@ -214,6 +237,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
     <nav aria-label="Разделы">
       <a href="#how">Как работает</a>
       <a href="#breath">Дыхание</a>
+      <a href="#mbi">Тест</a>
       <a href="#calc">Расчёт</a>
       <a href="#price">Тарифы</a>
       <a href="#team">Команда</a>
@@ -352,6 +376,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
         <div class="orb-box"><div class="orb" id="orb"></div></div>
         <div class="phase" id="phase" aria-live="polite">Готовы?<small>Сядьте удобнее и расслабьте плечи</small></div>
       </div>
+    </div>
+  </section>
+
+  <section id="mbi" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">Тест выгорания</span>
+      <h2 style="margin:10px 0 12px">Проверьте, как вы выдерживаете работу</h2>
+      <p class="lead">22 утверждения по структуре опросника Маслач для работников сферы услуг. Три шкалы: эмоциональное истощение, деперсонализация и профессиональная результативность. Занимает около пяти минут.</p>
+      <div class="mbi" id="mbiApp" aria-live="polite"></div>
+      <p class="muted mbi-note">Результат считается в вашем браузере, никуда не отправляется и не сохраняется. Тест не ставит диагноз. Формулировки составлены для проекта по структуре MBI-HSS, а границы уровней взяты из общепринятых норм Маслач и Джексон. Для официального применения нужна лицензированная русская версия.</p>
     </div>
   </section>
 
@@ -554,6 +588,131 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: 
     void orb.offsetWidth;
     runStep(0);
   });
+
+  /* тест выгорания: структура MBI-HSS, 22 утверждения, шкала 0-6 */
+  var ITEMS = [
+    ["К концу смены я чувствую себя эмоционально опустошённым.", "ee"],
+    ["Утром перед работой мне уже не хватает сил.", "ee"],
+    ["Мысль о новой смене вызывает у меня тяжесть.", "ee"],
+    ["Мне легко понять, что нужно гостю или коллеге.", "pa"],
+    ["Иногда я общаюсь с гостями как с номерами, а не как с людьми.", "dp"],
+    ["Целый день работать с людьми для меня очень утомительно.", "ee"],
+    ["Я хорошо справляюсь с проблемами гостей.", "pa"],
+    ["Мне кажется, что я выгораю на этой работе.", "ee"],
+    ["Своей работой я делаю жизнь других людей лучше.", "pa"],
+    ["В последнее время я стал более чёрствым к людям.", "dp"],
+    ["Меня тревожит, что работа делает меня равнодушным.", "dp"],
+    ["У меня много энергии для работы.", "pa"],
+    ["Работа вызывает у меня чувство разочарования.", "ee"],
+    ["Мне кажется, что я работаю на износ.", "ee"],
+    ["Мне безразлично, что происходит с некоторыми гостями.", "dp"],
+    ["Прямой контакт с людьми на работе даётся мне с большим напряжением.", "ee"],
+    ["Мне легко создавать спокойную атмосферу для гостей.", "pa"],
+    ["После работы с гостями я чувствую душевный подъём.", "pa"],
+    ["За время работы я сделал много полезного.", "pa"],
+    ["Я чувствую, что дошёл до предела.", "ee"],
+    ["Эмоциональные проблемы на работе я решаю спокойно.", "pa"],
+    ["Мне кажется, что гости сами виноваты в своих проблемах.", "dp"]
+  ];
+  var OPTS = ["Никогда", "Очень редко", "Редко", "Иногда", "Часто", "Очень часто", "Каждый день"];
+  var SC = {
+    ee: { name: "Эмоциональное истощение", max: 54,
+      zones: [[0, 16, "ok"], [17, 26, "warn"], [27, 54, "risk"]],
+      text: { ok: "Сил в основном хватает. Усталость есть, но восстановление работает.", warn: "Усталость накапливается. Стоит заранее планировать разгрузку после смен.", risk: "Эмоциональных сил почти не остаётся. Это сигнал, на который стоит отреагировать." } },
+    dp: { name: "Деперсонализация", max: 30,
+      zones: [[0, 6, "ok"], [7, 12, "warn"], [13, 30, "risk"]],
+      text: { ok: "Вы сохраняете живой и тёплый контакт с людьми.", warn: "Появляется отстранённость от гостей и коллег. Это частая защита от перегрузки.", risk: "Заметна эмоциональная дистанция от людей. Так психика защищается от слишком большой нагрузки." } },
+    pa: { name: "Профессиональная результативность", max: 48,
+      zones: [[0, 31, "risk"], [32, 38, "warn"], [39, 48, "ok"]],
+      text: { ok: "Вы чувствуете, что работа получается и приносит пользу.", warn: "Чувство результативности снижено. Помогает замечать, что именно удалось за смену.", risk: "Работа кажется малополезной, а успехи незаметными. Часто это следствие усталости, а не ваших способностей." } }
+  };
+  var LEVEL = { ok: "в норме", warn: "внимание", risk: "риск" };
+  var app = $("mbiApp"), answers = [], pos = 0;
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function btn(txt, cls, fn) {
+    var b = el("button", "btn " + cls, txt); b.type = "button"; b.addEventListener("click", fn); return b;
+  }
+  function mbiStart() {
+    app.textContent = "";
+    var p = el("p", "muted", "Отвечайте, как чувствуете себя на работе в последние месяцы. Правильных ответов нет. Первое, что пришло в голову, обычно точнее.");
+    var row = el("div", "row");
+    row.appendChild(btn("Начать тест", "primary", function () { answers = []; pos = 0; mbiQuestion(); }));
+    app.appendChild(p); app.appendChild(row);
+  }
+  function mbiQuestion() {
+    app.textContent = "";
+    var top = el("div", "mbi-top");
+    top.appendChild(el("span", "", "Вопрос " + (pos + 1) + " из " + ITEMS.length));
+    top.appendChild(el("span", "", Math.round(pos / ITEMS.length * 100) + "%"));
+    var meter = el("div", "meter"); var fill = el("i"); fill.style.width = (pos / ITEMS.length * 100) + "%"; meter.appendChild(fill);
+    var q = el("div", "mbi-q", ITEMS[pos][0]);
+    var opts = el("div", "mbi-opts"); opts.setAttribute("role", "group"); opts.setAttribute("aria-label", "Как часто это про вас");
+    OPTS.forEach(function (label, v) {
+      var b = el("button"); b.type = "button";
+      b.setAttribute("aria-pressed", answers[pos] === v ? "true" : "false");
+      b.appendChild(el("b", "", String(v))); b.appendChild(el("span", "", label));
+      b.addEventListener("click", function () {
+        answers[pos] = v;
+        if (pos < ITEMS.length - 1) { pos++; mbiQuestion(); } else { mbiResult(); }
+      });
+      opts.appendChild(b);
+    });
+    var nav = el("div", "mbi-nav");
+    var back = btn("Назад", "ghost", function () { if (pos > 0) { pos--; mbiQuestion(); } else { mbiStart(); } });
+    nav.appendChild(back);
+    app.appendChild(top); app.appendChild(meter); app.appendChild(q); app.appendChild(opts); app.appendChild(nav);
+    opts.querySelector("button").focus({ preventScroll: true });
+  }
+  function levelOf(key, score) {
+    var z = SC[key].zones;
+    for (var i = 0; i < z.length; i++) { if (score >= z[i][0] && score <= z[i][1]) return z[i][2]; }
+    return "risk";
+  }
+  function mbiResult() {
+    var sums = { ee: 0, dp: 0, pa: 0 };
+    ITEMS.forEach(function (it, i) { sums[it[1]] += answers[i]; });
+    app.textContent = "";
+    var res = el("div", "mbi-res");
+    var risks = 0, warns = 0;
+    ["ee", "dp", "pa"].forEach(function (k) {
+      var s = SC[k], score = sums[k], lv = levelOf(k, score);
+      if (lv === "risk") risks++; if (lv === "warn") warns++;
+      var box = el("div", "mbi-scale");
+      var head = el("div", "mbi-scale-head");
+      head.appendChild(el("b", "", s.name));
+      var right = el("span", "num", score + " из " + s.max + " · ");
+      right.appendChild(el("span", "pill s-" + lv, LEVEL[lv]));
+      head.appendChild(right);
+      var track = el("div", "track"); track.setAttribute("aria-hidden", "true");
+      s.zones.forEach(function (z) {
+        var i = el("i", z[2]); i.style.width = ((z[1] - z[0] + 1) / (s.max + 1) * 100) + "%"; track.appendChild(i);
+      });
+      var mk = el("span", "mark"); mk.style.left = ((score + .5) / (s.max + 1) * 100) + "%"; track.appendChild(mk);
+      box.appendChild(head); box.appendChild(track); box.appendChild(el("p", "", s.text[lv]));
+      res.appendChild(box);
+    });
+    var sum = el("div", "mbi-sum");
+    var msg;
+    if (risks >= 2) msg = "Несколько шкал в зоне риска. Лучше не оставаться с этим в одиночку: поговорите с психологом или человеком, которому доверяете. В боте Psilog именно в такой ситуации диалог анонимно передаётся живому супервизору.";
+    else if (risks === 1 || warns >= 2) msg = "Есть признаки накопленной нагрузки. Помогают регулярная разгрузка после смен и нормальный отдых между ними. Попробуйте дыхание 4-7-8 выше.";
+    else msg = "Показатели в пределах нормы. Чтобы так и осталось, продолжайте восстанавливаться после тяжёлых смен.";
+    sum.appendChild(el("b", "", "Что дальше"));
+    sum.appendChild(el("p", "", msg));
+    var row = el("div", "row");
+    var a = el("a", "btn ghost", "Дыхание 4-7-8"); a.href = "#breath";
+    row.appendChild(a);
+    row.appendChild(btn("Пройти заново", "ghost", function () { answers = []; pos = 0; mbiStart(); }));
+    sum.appendChild(row);
+    res.appendChild(sum);
+    app.appendChild(res);
+  }
+  mbiStart();
 
   /* calculator (суммы в тыс. ₽) */
   var f = {
